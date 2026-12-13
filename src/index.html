@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mugen Mod</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="toolbar">
+  <div class="brand"><div class="logo">⚙</div><strong>Mugen Mod</strong></div>
+  <button id="btnOpen" class="primary">Abrir</button>
+  <button id="btnChangeGame" title="Trocar o jogo aberto por outro MUGEN / Ikemen" disabled>Alterar</button>
+  <button id="btnCloseGame" title="Fechar o jogo e voltar pra tela inicial" disabled>Fechar</button>
+  <button id="btnReload" title="Recarregar o MUGEN aberto" disabled>Recarregar</button>
+  <button id="btnUndo" title="Desfazer (Ctrl+Z)">↩</button>
+  <button id="btnRedo" title="Refazer (Ctrl+Y)">↪</button>
+  <button id="btnSave" class="save" disabled>Salvar</button>
+  <button id="btnBackup" title="Criar cópia do select.def" disabled>Backup</button>
+  <button id="btnLang">Idiomas</button>
+  <button id="btnTheme">Temas</button>
+</header>
+
+
+<main id="mainLayout" class="no-list">
+  <aside class="panel library" id="libraryPanel">
+    <div class="panel-head"><h2 id="libTitle">Lista de chars</h2><span id="libCount"></span></div>
+    <div id="libTabs" class="lib-tabs">
+      <button id="libTabSelect" class="active">Selecionáveis</button>
+      <button id="libTabUnlisted">Não selecionáveis</button>
+    </div>
+    <input id="search" type="search" placeholder="Buscar char, autor ou pasta…">
+    <div id="library" class="library-list"></div>
+  </aside>
+  <div id="listResizer" title="Arraste pra redimensionar a lista"></div>
+
+  <section class="stage-area">
+    <nav class="tabs">
+      <button data-view="grid" class="tab active">Chars</button>
+      <button data-view="stages" class="tab">Stages</button>
+      <button data-view="sounds" class="tab">Sounds</button>
+      <button data-view="hook" class="tab">MugenHook</button>
+      <span class="spacer"></span><span id="dirty" class="dirty"></span>
+    </nav>
+    <div id="homeCredits" class="home-credits">
+      <div class="home-credits-title">Criado por Shaolin</div>
+      <div class="home-links">
+        <div class="home-platform"><button class="home-link youtube" data-target="homeSub-youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="4" fill="#ff0000"/><path d="M10 9.2v5.6L15 12z" fill="#fff"/></svg></button>
+        <div class="home-sub" id="homeSub-youtube" hidden><button class="home-sub-link" data-url="https://www.youtube.com/@OShaolindois">Shaolin</button><button class="home-sub-link" data-url="https://www.youtube.com/@ShaoMugen">Shao Mugen</button></div></div>
+        <div class="home-platform"><button class="home-link discord" data-target="homeSub-discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#5865f2" d="M20.317 4.37a19.8 19.8 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.3 18.3 0 0 0-5.487 0 13 13 0 0 0-.617-1.25.08.08 0 0 0-.079-.037A19.7 19.7 0 0 0 3.677 4.37a.1.1 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.08.08 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.08.08 0 0 0 .084-.028 14 14 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13 13 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10 10 0 0 0 .372-.292.07.07 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.07.07 0 0 1 .078.01q.181.149.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.08.08 0 0 0 .084.028 19.8 19.8 0 0 0 6.002-3.03.08.08 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 0 0-.031-.03M8.02 15.33c-1.182 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418m7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418"/></svg></button>
+        <div class="home-sub" id="homeSub-discord" hidden><button class="home-sub-link" data-url="https://discord.gg/aphQkbTnHG">𝓥𝓘𝓛𝓐 𝓓𝓞𝓢 𝓔𝓛𝓕𝓞𝓢</button><button class="home-sub-link" data-url="https://discord.gg/t9BaUFasvk">Covil do Shao</button></div></div>
+        <div class="home-platform"><button class="home-link twitter" data-target="homeSub-twitter"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.77 7.74L23.2 22h-6.23l-4.88-6.38L6.5 22H3.34l7.24-8.28L2.8 2h6.39l4.41 5.83L18.9 2zm-1.1 18.13h1.73L8.28 3.77H6.42L17.8 20.13z"/></svg></button>
+        <div class="home-sub" id="homeSub-twitter" hidden><button class="home-sub-link" data-url="https://x.com/oshaolindo">@oshaolindo</button></div></div>
+      <div class="home-platform"><button class="home-link ak1" data-target="homeSub-ak1"><svg viewBox="0 0 80 64" aria-hidden="true"><text x="40" y="45" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="40" font-weight="900" font-style="italic" fill="#2e9bff">AK1</text></svg></button>
+        <div class="home-sub" id="homeSub-ak1" hidden><button class="home-sub-link" data-url="https://www.andersonkenya1.net/profile/75724-shaolin/">Shaolin</button></div></div>
+        </div>
+      <div class="home-support-title">Apoie o criador</div>
+      <button class="home-donate" data-url="https://livepix.gg/shaolin">Donate</button>
+    </div>
+    <div id="viewGrid" class="view">
+      <div class="screenpack">
+        <div id="grid" class="grid"></div>
+      </div>
+    </div>
+    <div id="viewHook" class="view hidden">
+      <div id="hookBox"></div>
+    </div>
+    <div id="viewStages" class="view hidden">
+      <div id="stageList" class="stage-list"></div>
+    </div>
+    <div id="viewSounds" class="view hidden">
+      <div class="sound-player">
+        <h3 id="soundName">Selecione uma música na lista</h3>
+        <p id="soundEntry" class="muted small"></p>
+        <audio id="soundAudio" controls preload="none"></audio>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

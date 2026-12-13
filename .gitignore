@@ -1,0 +1,8 @@
+node_modules
+dist/
+prints/
+teste-*/
+tools/
+*.log
+*.zip
+record-*.sh

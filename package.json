@@ -1,0 +1,43 @@
+{
+  "author": "shao",
+  "build": {
+    "appId": "br.mugenmod.app",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "linux": {
+      "category": "Game",
+      "target": [
+        "AppImage",
+        "tar.gz"
+      ]
+    },
+    "productName": "Mugen Mod",
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        "zip"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "icon": "build/icon.png",
+    "afterPack": "build/after-pack.js"
+  },
+  "description": "Editor visual de select.def para MUGEN e Ikemen GO, estilo VSelect: adicionar e posicionar chars arrastando",
+  "devDependencies": {
+    "electron": "33.4.11",
+    "electron-builder": "24.13.3"
+  },
+  "license": "MIT",
+  "main": "src/main.js",
+  "name": "mugen-mod",
+  "scripts": {
+    "dist": "electron-builder --linux AppImage tar.gz --win zip",
+    "dist:linux": "electron-builder --linux AppImage tar.gz",
+    "dist:win": "electron-builder --win zip",
+    "start": "electron .",
+    "test": "node tests/core.test.js"
+  },
+  "version": "0.4.26"
+}
